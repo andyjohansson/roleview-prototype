@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Roleview prototype: AI role interview</title>
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+	<div class="banner">
+		<strong>Prototype.</strong> Scripted conversation, no live AI. Northwind, Roleview, all names and all data are fictional sample data.
+	</div>
+
+	<header class="topbar">
+		<span class="brand">Roleview</span>
+		<span class="company">Northwind (sample company)</span>
+		<nav class="steps" id="steps"></nav>
+	</header>
+
+	<main id="app">
+
+		<!-- 1. Invite -->
+		<section class="screen" id="s-invite">
+			<div class="card narrow">
+				<p class="eyebrow">Invitation from the Northwind CHRO</p>
+				<h1>What does AI mean for your role?</h1>
+				<p>Leadership wants to hear from you before deciding how AI should change work at Northwind. A short interview with an AI assistant helps you think through your own tasks, and gives leadership a picture of what people across the company need.</p>
+				<ul class="facts">
+					<li><span class="icon">⏱</span> About 15 minutes</li>
+					<li><span class="icon">🔒</span> Anonymous. No one sees your answers, not your manager, not HR.</li>
+					<li><span class="icon">👥</span> Only themes from groups of 5 or more people are shared.</li>
+					<li><span class="icon">🗑</span> Your raw answers are deleted when the interview closes.</li>
+					<li><span class="icon">✅</span> You approve your own summary. Nothing is shared without your OK.</li>
+				</ul>
+				<p class="muted">Open until 15 January (sample date).</p>
+				<button class="primary" data-go="s-privacy">Start</button>
+			</div>
+		</section>
+
+		<!-- 2. Who sees what -->
+		<section class="screen" id="s-privacy">
+			<div class="card narrow">
+				<p class="eyebrow">Before you start</p>
+				<h1>Who sees what</h1>
+				<table class="privacy">
+					<tr><th>Your raw answers</th><td><strong>No one.</strong> Not your manager, not HR, not leadership. They are deleted when the interview closes.</td></tr>
+					<tr><th>Your summary</th><td><strong>You first.</strong> You can edit or remove anything. Only what you approve is shared, without your name.</td></tr>
+					<tr><th>Leadership</th><td><strong>Aggregated themes only,</strong> per function, and only for groups of 5 or more people.</td></tr>
+				</table>
+				<p class="muted">If you stop halfway or decide not to approve, nothing is shared.</p>
+				<button class="primary" data-go="s-direction">I understand, continue</button>
+			</div>
+		</section>
+
+		<!-- 3. Leadership direction -->
+		<section class="screen" id="s-direction">
+			<div class="card narrow">
+				<p class="eyebrow">Leadership's direction (sample text)</p>
+				<h1>Northwind's AI priorities</h1>
+				<ol class="priorities">
+					<li><strong>Less manual, repetitive work,</strong> so more time goes to judgment and people.</li>
+					<li><strong>Faster, more accurate answers</strong> to customers and colleagues.</li>
+					<li><strong>Safe use.</strong> Company and personal data only in approved tools.</li>
+				</ol>
+				<div class="stance">
+					<p class="eyebrow">Our stance on roles</p>
+					<p id="stance-text"></p>
+				</div>
+				<p class="muted">The interview stays within these priorities. It is about your tasks, not your performance.</p>
+				<button class="primary" data-go="s-chat">Start the interview</button>
+			</div>
+		</section>
+
+		<!-- 4. Interview -->
+		<section class="screen" id="s-chat">
+			<div class="chat-wrap">
+				<div class="chat-head">
+					<div>
+						<strong>Interview</strong>
+						<span class="muted">Sample persona: Sam, Accounts Payable specialist, Finance</span>
+					</div>
+					<span class="pill">🔒 Anonymous</span>
+				</div>
+				<div class="chat" id="chat"></div>
+				<div class="options" id="options"></div>
+			</div>
+		</section>
+
+		<!-- 5. Summary -->
+		<section class="screen" id="s-summary">
+			<div class="card">
+				<p class="eyebrow">Your summary, only you can see this</p>
+				<h1>Review before anything is shared</h1>
+				<p>Edit any line, or remove it. Only what you approve is shared, without your name, as part of the Finance themes.</p>
+				<div id="summary"></div>
+				<div class="actions">
+					<button class="primary" id="approve">Approve and share</button>
+					<button class="ghost" id="decline">Don't share anything</button>
+				</div>
+			</div>
+		</section>
+
+		<!-- 6. Done -->
+		<section class="screen" id="s-done">
+			<div class="card narrow">
+				<p class="eyebrow">Interview closed</p>
+				<h1 id="done-title"></h1>
+				<ul class="checklist" id="done-list"></ul>
+				<p class="muted" id="done-note"></p>
+				<div class="actions">
+					<button class="primary" data-go="s-chro">See the CHRO view (sample data)</button>
+					<button class="ghost" id="restart">Start over</button>
+				</div>
+			</div>
+		</section>
+
+		<!-- 7. CHRO view -->
+		<section class="screen" id="s-chro">
+			<div class="card">
+				<p class="eyebrow">CHRO view · static screen · sample data</p>
+				<h1>What we are hearing, by function</h1>
+				<p class="muted">Aggregated from approved summaries only. No names or individual answers. Functions below the minimum group size of 5 are hidden.</p>
+				<div class="grid" id="chro"></div>
+				<button class="ghost" id="restart2">Start over</button>
+			</div>
+		</section>
+
+	</main>
+
+	<footer class="foot">
+		This prototype is scripted to show the core moment. In a real version the agent runs live, with instructions, an eval set and an output check before anything is shown.
+	</footer>
+
+	<script src="app.js"></script>
+</body>
+</html>
