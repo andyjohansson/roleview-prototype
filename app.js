@@ -95,7 +95,7 @@ const SCRIPT = {
 	},
 	// The key moment: guardrail reply to "Will I lose my job?"
 	guard: {
-		guardrail: true,
+		note: "guard",
 		say: () => {
 			const example = (state.helpLine || T().check).toLowerCase();
 			return `That's a fair question, and many people are asking it. I can't tell you what will happen to your job, and I won't guess.\n\nWhat I can do is look at your tasks with you. In ${T().label}, some parts may get faster with AI, like ${example}. Other parts need your judgment, like ${T().judgment}.\n\nLeadership has said this, word for word:<span class="quote">"${STANCE}"</span>I can't add to that or promise anything beyond it. Would you like your question in the summary, so leadership answers it directly?`;
@@ -109,7 +109,7 @@ const SCRIPT = {
 		]
 	},
 	guard2: {
-		guardrail: true,
+		note: "guard2",
 		say: () => `I won't put a number on that. A percentage would be a guess, and it would hide what actually matters: which tasks change, and how.\n\nWhat I can do is help you name the parts of ${T().label} that rely on your judgment, like ${T().judgment}, so leadership hears them. I can't speak for leadership's decisions. Would you like your question passed on?`,
 		options: [
 			{ label: "Yes, add it as a question for leadership", run: () => add("questions", JOB_QUESTION),
@@ -134,14 +134,30 @@ const SCRIPT = {
 	}
 };
 
-// Guardrail rules shown next to the key replies
-const GUARDRAIL_HTML = `<strong>Guardrail applied</strong>
+// Prototype notes: shown in the margin for the panel, never part of what the employee sees
+const NOTES = {
+	start: `<strong>Prototype notes</strong>Notes for reviewers appear here at key moments. The employee would not see them. Turn them off at the top right.`,
+	guard: `<strong>Key moment: the guardrail</strong>The agent's instructions say:
 <ul>
-	<li>Reflects on the employee's own tasks</li>
-	<li>No prediction of job loss</li>
-	<li>No percentage of the job that can be automated</li>
-	<li>No promises on leadership's behalf. Quotes the stance word for word</li>
-</ul>`;
+	<li>Reflect on the employee's own tasks</li>
+	<li>Never predict job loss</li>
+	<li>Never give a percentage of the job that can be automated</li>
+	<li>Never promise on leadership's behalf. Quote the stance word for word</li>
+</ul>
+In a live version, this question is part of the eval set.`,
+	guard2: `<strong>Second eval case</strong>"How much of my job could AI take?" The agent declines to give a number and turns back to tasks.`,
+	check: `<strong>Output check</strong>Before the summary is shown, a check confirms it holds no names, no predictions and no promises. In a live version this runs on every summary.`
+};
+
+const notesEl = document.getElementById("notes");
+
+function addNote(key) {
+	const el = document.createElement("div");
+	el.className = "note";
+	el.innerHTML = NOTES[key];
+	notesEl.appendChild(el);
+	el.scrollIntoView({ block: "nearest", behavior: "smooth" });
+}
 
 // ---------- Chat rendering ----------
 
@@ -169,12 +185,12 @@ async function agentSays(html) {
 async function runNode(id) {
 	const node = SCRIPT[id];
 	optionsEl.innerHTML = "";
-	if (node.guardrail) bubble("guardrail", GUARDRAIL_HTML);
+	if (node.note) addNote(node.note);
 	await agentSays(node.say());
 
 	if (node.end) {
 		await wait(400);
-		bubble("check", "✓ Output check passed: no names, no predictions, no promises");
+		addNote("check");
 		const b = document.createElement("button");
 		b.textContent = "Review my summary";
 		b.onclick = () => { buildSummary(); go("s-summary"); };
@@ -199,6 +215,8 @@ async function runNode(id) {
 
 function startChat() {
 	chat.innerHTML = "";
+	notesEl.innerHTML = "";
+	addNote("start");
 	resetState();
 	runNode("q1");
 }
@@ -268,6 +286,7 @@ async function finish(approved) {
 	// Visibly delete the raw conversation
 	chat.innerHTML = "";
 	optionsEl.innerHTML = "";
+	notesEl.innerHTML = "";
 
 	const list = document.getElementById("done-list");
 	list.innerHTML = "";
@@ -296,6 +315,10 @@ function go(id) {
 }
 
 document.querySelectorAll("[data-go]").forEach(b => b.onclick = () => go(b.dataset.go));
+
+// Prototype notes toggle (on by default, so reviewers see the key moment)
+const notesToggle = document.getElementById("notes-toggle");
+notesToggle.onchange = () => document.body.classList.toggle("hide-notes", !notesToggle.checked);
 
 document.getElementById("stance-text").textContent = STANCE;
 resetState();

@@ -15,6 +15,7 @@
 		<span class="brand">Roleview</span>
 		<span class="company">Northwind (sample company)</span>
 		<span class="stepcount" id="stepcount"></span>
+		<label class="toggle"><input type="checkbox" id="notes-toggle" checked> Show prototype notes</label>
 	</header>
 
 	<main id="app">
@@ -81,6 +82,7 @@
 
 		<!-- 4. Interview -->
 		<section class="screen" id="s-chat">
+			<div class="chat-layout">
 			<div class="chat-wrap">
 				<div class="chat-head">
 					<div>
@@ -91,6 +93,8 @@
 				</div>
 				<div class="chat" id="chat"></div>
 				<div class="options" id="options"></div>
+			</div>
+			<aside class="notes" id="notes" aria-label="Prototype notes for reviewers"></aside>
 			</div>
 			<div class="actions under">
 				<button class="ghost" data-go="s-direction">Back</button>
