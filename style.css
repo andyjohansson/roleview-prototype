@@ -222,6 +222,10 @@ body:not(.hide-notes) .msg.guarded::after {
 #done-note:empty { display: none; }
 
 /* CHRO */
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 12px; margin: 20px 0 8px; }
+.stat { background: var(--note); border-radius: 12px; padding: 12px 14px; display: flex; flex-direction: column; gap: 2px; }
+.stat-v { font-size: 24px; font-weight: 700; letter-spacing: -.02em; }
+.stat-l { font-size: 13px; color: var(--muted); line-height: 1.35; }
 .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin: 20px 0; }
 .fn { background: var(--peach); border-radius: 14px; padding: 18px; box-shadow: var(--shadow); }
 .fn h3 { margin: 0 0 2px; font-size: 17px; }

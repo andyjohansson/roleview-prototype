@@ -281,7 +281,7 @@ async function finish(approved) {
 	document.getElementById("done-title").textContent = approved ? "Thank you. Your summary is shared." : "Nothing was shared.";
 	const items = approved ? [
 		["✅", "You approved your summary"],
-		["👥", `${shared} approved lines added to the Finance themes, without your name (group of 38, sample)`],
+		["👥", `${shared} approved lines added to the Finance themes, without your name (190 people invited in Finance, sample)`],
 		["🗑", `Raw answers deleted: ${count} interview messages removed`],
 		["🔒", "Your manager and HR cannot see your answers or your summary"]
 	] : [
