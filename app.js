@@ -258,7 +258,12 @@ function buildSummary() {
 				const del = document.createElement("button");
 				del.textContent = "Remove";
 				del.onclick = () => { state[key].splice(i, 1); render(); };
-				row.append(input, del);
+				input.setAttribute("aria-label", "Edit this line");
+				// Pencil icon inside the field, so it reads as editable
+				const field = document.createElement("label");
+				field.className = "sum-field";
+				field.append(input);
+				row.append(field, del);
 				list.appendChild(row);
 			});
 		};
