@@ -297,13 +297,6 @@ function go(id) {
 
 document.querySelectorAll("[data-go]").forEach(b => b.onclick = () => go(b.dataset.go));
 
-document.getElementById("restart").onclick = () => {
-	chat.innerHTML = "";
-	document.getElementById("summary").innerHTML = "";
-	resetState();
-	go("s-invite");
-};
-
 document.getElementById("stance-text").textContent = STANCE;
 resetState();
 go("s-invite");
