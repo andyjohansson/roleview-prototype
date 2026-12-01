@@ -73,7 +73,10 @@ button { font: inherit; cursor: pointer; }
 	padding: 10px 24px;
 	font-weight: 600;
 }
-.primary:hover { filter: brightness(1.12); }
+/* Clear hover feedback on every clickable button, not only the cursor */
+.primary, .ghost, .options button, .sum-row button { cursor: pointer; transition: background .15s, box-shadow .15s, transform .15s; }
+.primary:hover { background: #4b3696; border-color: #4b3696; box-shadow: 0 4px 12px rgba(94, 70, 180, .3); transform: translateY(-1px); }
+button:focus-visible { outline: 3px solid var(--accent-soft); outline-offset: 2px; }
 .ghost {
 	background: transparent;
 	color: var(--accent);
