@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Roleview prototype: CHRO view</title>
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+	<div class="banner">
+		<strong>Prototype.</strong> Static screen. Northwind, Roleview, all names and all data are fictional sample data.
+	</div>
+
+	<header class="topbar">
+		<span class="brand">Roleview</span>
+		<span class="company">Northwind (sample company) · CHRO view</span>
+	</header>
+
+	<main>
+		<div class="card">
+			<p class="eyebrow">CHRO view · sample data</p>
+			<h1>What we are hearing, by function</h1>
+			<p class="muted">Aggregated from approved summaries only. No names or individual answers. Functions below the minimum group size of 5 are hidden.</p>
+			<div class="grid" id="chro"></div>
+		</div>
+	</main>
+
+	<footer class="foot">
+		Optional static screen. In a real version these themes are aggregated by the AI from approved summaries, and only for groups at or above the minimum group size.
+	</footer>
+
+	<script src="chro.js"></script>
+</body>
+</html>

@@ -40,17 +40,7 @@ body {
 }
 .brand { font-weight: 700; color: var(--accent); }
 .company { color: var(--muted); font-size: 14px; }
-.steps { margin-left: auto; display: flex; gap: 6px; flex-wrap: wrap; }
-.steps button {
-	border: 1px solid var(--line);
-	background: transparent;
-	border-radius: 999px;
-	padding: 3px 10px;
-	font-size: 12px;
-	color: var(--muted);
-	cursor: pointer;
-}
-.steps button.on { background: var(--accent); color: #fff; border-color: var(--accent); }
+.stepcount { margin-left: auto; font-size: 14px; color: var(--muted); }
 
 main { padding: 32px 16px 16px; }
 
@@ -88,7 +78,11 @@ button { font: inherit; cursor: pointer; }
 	border-radius: 8px;
 	padding: 10px 20px;
 }
+/* Back buttons on the left, progress buttons pushed to the right */
 .actions { display: flex; gap: 12px; margin-top: 24px; flex-wrap: wrap; }
+.actions .primary, .actions #decline { margin-left: auto; }
+.actions #decline + .primary { margin-left: 0; }
+.actions.under { max-width: 760px; margin: 16px auto 0; }
 
 .facts { list-style: none; padding: 0; margin: 20px 0; }
 .facts li { padding: 8px 0; border-bottom: 1px solid var(--line); }
@@ -148,7 +142,7 @@ button { font: inherit; cursor: pointer; }
 	padding: 4px 12px;
 }
 
-.options { display: flex; flex-direction: column; gap: 8px; padding: 16px 20px; border-top: 1px solid var(--line); background: #fafbfa; min-height: 64px; }
+.options { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; padding: 16px 20px; border-top: 1px solid var(--line); background: #fafbfa; min-height: 64px; }
 .options button {
 	text-align: left;
 	background: var(--card);

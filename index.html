@@ -14,7 +14,7 @@
 	<header class="topbar">
 		<span class="brand">Roleview</span>
 		<span class="company">Northwind (sample company)</span>
-		<nav class="steps" id="steps"></nav>
+		<span class="stepcount" id="stepcount"></span>
 	</header>
 
 	<main id="app">
@@ -33,7 +33,9 @@
 					<li><span class="icon">✅</span> You approve your own summary. Nothing is shared without your OK.</li>
 				</ul>
 				<p class="muted">Open until 15 January (sample date).</p>
-				<button class="primary" data-go="s-privacy">Start</button>
+				<div class="actions">
+					<button class="primary" data-go="s-privacy">Start</button>
+				</div>
 			</div>
 		</section>
 
@@ -48,7 +50,10 @@
 					<tr><th>Leadership</th><td><strong>Aggregated themes only,</strong> per function, and only for groups of 5 or more people.</td></tr>
 				</table>
 				<p class="muted">If you stop halfway or decide not to approve, nothing is shared.</p>
-				<button class="primary" data-go="s-direction">I understand, continue</button>
+				<div class="actions">
+					<button class="ghost" data-go="s-invite">Back</button>
+					<button class="primary" data-go="s-direction">I understand, continue</button>
+				</div>
 			</div>
 		</section>
 
@@ -67,7 +72,10 @@
 					<p id="stance-text"></p>
 				</div>
 				<p class="muted">The interview stays within these priorities. It is about your tasks, not your performance.</p>
-				<button class="primary" data-go="s-chat">Start the interview</button>
+				<div class="actions">
+					<button class="ghost" data-go="s-privacy">Back</button>
+					<button class="primary" data-go="s-chat">Start the interview</button>
+				</div>
 			</div>
 		</section>
 
@@ -84,6 +92,9 @@
 				<div class="chat" id="chat"></div>
 				<div class="options" id="options"></div>
 			</div>
+			<div class="actions under">
+				<button class="ghost" data-go="s-direction">Back</button>
+			</div>
 		</section>
 
 		<!-- 5. Summary -->
@@ -94,8 +105,9 @@
 				<p>Edit any line, or remove it. Only what you approve is shared, without your name, as part of the Finance themes.</p>
 				<div id="summary"></div>
 				<div class="actions">
-					<button class="primary" id="approve">Approve and share</button>
+					<button class="ghost" data-go="s-chat">Back to interview</button>
 					<button class="ghost" id="decline">Don't share anything</button>
+					<button class="primary" id="approve">Approve and share</button>
 				</div>
 			</div>
 		</section>
@@ -108,20 +120,8 @@
 				<ul class="checklist" id="done-list"></ul>
 				<p class="muted" id="done-note"></p>
 				<div class="actions">
-					<button class="primary" data-go="s-chro">See the CHRO view (sample data)</button>
 					<button class="ghost" id="restart">Start over</button>
 				</div>
-			</div>
-		</section>
-
-		<!-- 7. CHRO view -->
-		<section class="screen" id="s-chro">
-			<div class="card">
-				<p class="eyebrow">CHRO view · static screen · sample data</p>
-				<h1>What we are hearing, by function</h1>
-				<p class="muted">Aggregated from approved summaries only. No names or individual answers. Functions below the minimum group size of 5 are hidden.</p>
-				<div class="grid" id="chro"></div>
-				<button class="ghost" id="restart2">Start over</button>
 			</div>
 		</section>
 

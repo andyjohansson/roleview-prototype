@@ -283,80 +283,27 @@ async function finish(approved) {
 document.getElementById("approve").onclick = () => finish(true);
 document.getElementById("decline").onclick = () => finish(false);
 
-// ---------- CHRO view (static sample data) ----------
-
-const MIN_GROUP = 5;
-const FUNCTIONS = [
-	{ name: "Finance", n: 38, invited: 52,
-		tasks: ["First checks of invoices and reconciliations", "Pulling figures from several systems"],
-		concerns: ["Job security", "Accountability for AI errors"],
-		questions: ["Which tools and data are approved?", "What happens to roles like ours?"] },
-	{ name: "Customer Service", n: 54, invited: 80,
-		tasks: ["First drafts of replies", "Finding order history quickly"],
-		concerns: ["Tone and quality of AI replies", "Job security"],
-		questions: ["What training will we get?"] },
-	{ name: "HR", n: 12, invited: 18,
-		tasks: ["Drafting job ads and policies"],
-		concerns: ["Personal data in AI tools"],
-		questions: ["Which tools and data are approved?"] },
-	{ name: "Legal", n: 3, invited: 6 }
-];
-
-function buildChro() {
-	const root = document.getElementById("chro");
-	root.innerHTML = FUNCTIONS.map(f => {
-		if (f.n < MIN_GROUP) {
-			return `<div class="fn hidden"><h3>${f.name}</h3><p class="muted">${f.n} approved summaries</p><p>Hidden: below the minimum group size of ${MIN_GROUP}.</p></div>`;
-		}
-		const ul = arr => `<ul>${arr.map(x => `<li>${x}</li>`).join("")}</ul>`;
-		return `<div class="fn"><h3>${f.name}</h3><p class="muted">${f.n} of ${f.invited} approved a summary</p>
-			<h4>Tasks AI could help with</h4>${ul(f.tasks)}
-			<h4>Top concerns</h4>${ul(f.concerns)}
-			<h4>Questions for leadership</h4>${ul(f.questions)}</div>`;
-	}).join("");
-}
-
 // ---------- Navigation ----------
+// No jumping ahead: the step counter only shows where you are. Back buttons go back.
 
-const SCREENS = [
-	["s-invite", "1 Invite"],
-	["s-privacy", "2 Privacy"],
-	["s-direction", "3 Direction"],
-	["s-chat", "4 Interview"],
-	["s-summary", "5 Summary"],
-	["s-done", "6 Done"],
-	["s-chro", "7 CHRO view"]
-];
+const SCREENS = ["s-invite", "s-privacy", "s-direction", "s-chat", "s-summary", "s-done"];
 
 function go(id) {
 	document.querySelectorAll(".screen").forEach(s => s.classList.toggle("active", s.id === id));
-	document.querySelectorAll("#steps button").forEach(b => b.classList.toggle("on", b.dataset.id === id));
+	document.getElementById("stepcount").textContent = `Step ${SCREENS.indexOf(id) + 1} of ${SCREENS.length}`;
 	if (id === "s-chat" && !chat.children.length) startChat();
-	if (id === "s-summary" && !document.getElementById("summary").children.length) buildSummary();
 	window.scrollTo(0, 0);
 }
 
-const steps = document.getElementById("steps");
-SCREENS.forEach(([id, label]) => {
-	const b = document.createElement("button");
-	b.textContent = label;
-	b.dataset.id = id;
-	b.onclick = () => go(id);
-	steps.appendChild(b);
-});
-
 document.querySelectorAll("[data-go]").forEach(b => b.onclick = () => go(b.dataset.go));
 
-function restart() {
+document.getElementById("restart").onclick = () => {
 	chat.innerHTML = "";
 	document.getElementById("summary").innerHTML = "";
 	resetState();
 	go("s-invite");
-}
-document.getElementById("restart").onclick = restart;
-document.getElementById("restart2").onclick = restart;
+};
 
 document.getElementById("stance-text").textContent = STANCE;
 resetState();
-buildChro();
 go("s-invite");
