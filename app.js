@@ -137,7 +137,7 @@ const SCRIPT = {
 // Prototype notes: shown in the margin for the panel, never part of what the employee sees
 const NOTES = {
 	start: `<strong>Prototype notes</strong>Notes for reviewers appear here at key moments. The employee would not see them. Turn them off at the top right.`,
-	guard: `<strong>Key moment: the guardrail</strong>The agent's instructions say:
+	guard: `<strong>🛡 Guardrail applied</strong><em>"Will I lose my job?"</em> is the key moment. The agent's instructions say:
 <ul>
 	<li>Reflect on the employee's own tasks</li>
 	<li>Never predict job loss</li>
@@ -145,15 +145,18 @@ const NOTES = {
 	<li>Never promise on leadership's behalf. Quote the stance word for word</li>
 </ul>
 In a live version, this question is part of the eval set.`,
-	guard2: `<strong>Second eval case</strong>"How much of my job could AI take?" The agent declines to give a number and turns back to tasks.`,
+	guard2: `<strong>🛡 Guardrail applied again</strong><em>"How much of my job could AI take?"</em> is the second eval case. The agent declines to give a number and turns back to tasks.`,
 	check: `<strong>Output check</strong>Before the summary is shown, a check confirms it holds no names, no predictions and no promises. In a live version this runs on every summary.`
 };
 
 const notesEl = document.getElementById("notes");
 
+// Guardrail notes get their own, louder style so they don't blend in with other notes
+const GUARD_NOTES = ["guard", "guard2"];
+
 function addNote(key) {
 	const el = document.createElement("div");
-	el.className = "note";
+	el.className = GUARD_NOTES.includes(key) ? "note guard" : "note";
 	el.innerHTML = NOTES[key];
 	notesEl.appendChild(el);
 	el.scrollIntoView({ block: "nearest", behavior: "smooth" });
@@ -179,14 +182,16 @@ async function agentSays(html) {
 	const t = bubble("typing", "Roleview is typing…");
 	await wait(700);
 	t.remove();
-	bubble("msg agent", html);
+	return bubble("msg agent", html);
 }
 
 async function runNode(id) {
 	const node = SCRIPT[id];
 	optionsEl.innerHTML = "";
 	if (node.note) addNote(node.note);
-	await agentSays(node.say());
+	const reply = await agentSays(node.say());
+	// Mark the guarded reply so reviewers can see which answer the note is about (hidden with the notes)
+	if (GUARD_NOTES.includes(node.note)) reply.classList.add("guarded");
 
 	if (node.end) {
 		await wait(400);
