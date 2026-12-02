@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Roleview prototype: Team brief</title>
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+	<div class="banner">
+		<strong>Prototype.</strong> Static screen. Northwind, Roleview, all names and all data are fictional sample data.
+	</div>
+
+	<header class="topbar">
+		<span class="brand">Roleview</span>
+		<span class="company">Northwind (sample company) · Team brief</span>
+	</header>
+
+	<main>
+		<div class="card">
+			<p class="eyebrow">Team brief · sample data</p>
+			<h1>Accounts Payable, Finance</h1>
+			<p class="muted" id="team-closed"></p>
+			<p class="muted">Built from the team's approved summaries only. No names or individual answers. Use it in a meeting you already have to pick one task to try with AI.</p>
+			<div class="stats" id="team-stats"></div>
+
+			<h2 class="team-h">Leadership's AI priorities</h2>
+			<ol class="priorities team-priorities" id="team-priorities"></ol>
+
+			<h2 class="team-h">Tasks AI could help with</h2>
+			<div class="team-list" id="team-tasks"></div>
+
+			<h2 class="team-h">What worries the team</h2>
+			<div class="team-list" id="team-concerns"></div>
+
+			<div class="rare">
+				<h3>Mentioned by one or two people</h3>
+				<p class="muted">Rare signals, kept so they don't get lost. No counts, so no one can be singled out.</p>
+				<ul id="team-rare"></ul>
+			</div>
+
+			<div class="pick">
+				<p class="eyebrow">Your next step</p>
+				<h2>Pick ONE task to try together</h2>
+				<ol id="team-steps"></ol>
+			</div>
+		</div>
+	</main>
+
+	<footer class="foot">
+		Optional static screen. In a real version this brief is generated from the team's approved summaries, and only for teams at or above the minimum group size.
+	</footer>
+
+	<script src="team.js"></script>
+</body>
+</html>
